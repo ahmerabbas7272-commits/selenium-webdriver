@@ -1,29 +1,27 @@
-```python
 #!/usr/bin/python3
 
 ######################################
-# Selenium Python Test Script
-# Google Chrome + ChromeDriver on Ubuntu
+# Selenium Python - Google Chrome
+# ChromeDriver and Selenium Test
 ######################################
 
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 
-# ChromeDriver and Chrome locations
+# Chrome and ChromeDriver locations
 DRIVER_LOCATION = "/usr/bin/chromedriver/chromedriver"
 BINARY_LOCATION = "/usr/bin/google-chrome"
 
-# Start Selenium
+# Configure Chrome options
 options = webdriver.ChromeOptions()
 options.binary_location = BINARY_LOCATION
 
-# Chrome headless configuration
 options.add_argument("--headless")
 options.add_argument("--no-sandbox")
 options.add_argument("--disable-dev-shm-usage")
 options.add_argument("--disable-gpu")
 
-# Initialize ChromeDriver
+# Start Selenium WebDriver
 service = Service(executable_path=DRIVER_LOCATION)
 
 driver = webdriver.Chrome(
@@ -31,12 +29,13 @@ driver = webdriver.Chrome(
     options=options
 )
 
-# Open testing website
-driver.get("https://www.selenium.dev/selenium/web/web-form.html")
+try:
+    # Open testing website
+    driver.get("https://www.selenium.dev/selenium/web/web-form.html")
 
-# Print page title
-print(driver.title)
+    # Print webpage title
+    print(driver.title)
 
-# Close browser
-driver.quit()
-```
+finally:
+    # Close browser and quit driver
+    driver.quit()
